@@ -1,4 +1,28 @@
-summary: Test task example
+summary: Test leaf snap functionality
 
 execute: |
-  echo "Run a package test"
+  # Test that leaf binary is available
+  leaf --version
+  if [ $? -ne 0 ]; then
+    echo "FAIL: leaf --version failed"
+    exit 1
+  fi
+
+  # Test inline mode rendering
+  echo "# Test\n\nThis is **bold** and *italic*." | leaf --inline > /tmp/leaf_output.txt
+  if ! grep -q "Test" /tmp/leaf_output.txt; then
+    echo "FAIL: inline rendering did not work"
+    cat /tmp/leaf_output.txt
+    exit 1
+  fi
+
+  # Test that leaf can read a Markdown file
+  echo "# Installed\n\nLeaf is working!" > /tmp/test.md
+  leaf --inline /tmp/test.md > /tmp/leaf_file_output.txt
+  if ! grep -q "Installed" /tmp/leaf_file_output.txt; then
+    echo "FAIL: leaf file reading did not work"
+    cat /tmp/leaf_file_output.txt
+    exit 1
+  fi
+
+  echo "All leaf tests passed."

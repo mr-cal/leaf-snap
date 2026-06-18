@@ -1,21 +1,41 @@
+title: Leaf Markdown Viewer
 name: leaf
 base: core26
 version: "0.1"
 
-summary:  Terminal Markdown previewer — GUI-like experience.
+summary: Terminal Markdown previewer — GUI-like experience.
 description: |
   leaf is a terminal-based Markdown previewer with syntax highlighting, LaTeX rendering,
   Mermaid diagrams, theme support, and interactive navigation.
+contact: https://github.com/RivoLink/leaf/issues
+issues:
+  - https://github.com/RivoLink/leaf/issues
+source-code:
+  - https://github.com/RivoLink/leaf
+website: https://github.com/RivoLink/leaf
 
-
-grade: devel
-confinement: devmode
+license: MIT
+adopt-info: leaf
+grade: stable
+confinement: strict
 
 apps:
   leaf:
     command: leaf
+    plugs:
+      - home
+      - removable-media
 
 parts:
   leaf:
     plugin: rust
     source: https://github.com/RivoLink/leaf.git
+    override-build: |
+      craftctl set version="$(git describe --tags --always --match 'v*' 2>/dev/null || echo '${CRAFT_PROJECT_VERSION}')"
+      craftctl default
+      # Move the binary from bin/ to the snap root so the command works
+      if [ -f "$CRAFT_PART_INSTALL/bin/leaf" ]; then
+        mv "$CRAFT_PART_INSTALL/bin/leaf" "$CRAFT_PART_INSTALL/leaf"
+      fi
+    build-snaps:
+      - rustup/latest/stable
