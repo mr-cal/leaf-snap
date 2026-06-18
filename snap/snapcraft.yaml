@@ -1,0 +1,21 @@
+name: leaf
+base: core26
+version: "0.1"
+
+summary:  Terminal Markdown previewer — GUI-like experience.
+description: |
+  leaf is a terminal-based Markdown previewer with syntax highlighting, LaTeX rendering,
+  Mermaid diagrams, theme support, and interactive navigation.
+
+
+grade: devel
+confinement: devmode
+
+apps:
+  leaf:
+    command: leaf
+
+parts:
+  leaf:
+    plugin: rust
+    source: https://github.com/RivoLink/leaf.git
