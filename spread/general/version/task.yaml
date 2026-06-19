@@ -1,0 +1,9 @@
+summary: Test leaf snap version
+
+execute: |
+  leaf --version
+
+  if [ $? -ne 0 ]; then
+    echo "FAIL: leaf --version failed"
+    exit 1
+  fi

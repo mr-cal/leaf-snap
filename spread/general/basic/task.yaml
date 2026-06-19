@@ -1,0 +1,12 @@
+summary: Test leaf rendering
+
+execute: |
+  chown $USER:$USER input.md
+
+  leaf --inline input.md > output.txt
+
+  if ! grep -q "Installed" output.txt; then
+    echo "FAIL: leaf file reading did not work"
+    cat output.txt
+    exit 1
+  fi

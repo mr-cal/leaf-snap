@@ -1,6 +1,6 @@
 # Leaf Markdown Viewer (Snap)
 
-This is the snap package for [leaf](https://github.com/RivoLink/leaf), a terminal-based Markdown previewer with a GUI-like experience.
+This is the unofficial snap package for [leaf](https://github.com/RivoLink/leaf), a terminal-based Markdown previewer with a GUI-like experience.
 
 ## Features
 
@@ -17,12 +17,6 @@ Install the latest stable release from the Snap Store:
 
 ```bash
 sudo snap install leaf
-```
-
-Or try the development build:
-
-```bash
-sudo snap install leaf --beta
 ```
 
 ## Usage
@@ -65,4 +59,4 @@ Contributions are welcome! This snap and the upstream [leaf](https://github.com/
 
 - For issues specific to the snap, file an [issue](https://github.com/RivoLink/leaf-snap/issues) in this repository.
 - For leaf issues that can be reproduced when not installed as a snap, use the [leaf issue tracker](https://github.com/RivoLink/leaf/issues).
-- For general snap issues, see the [Snapcraft documentation](https://snapcraft.io/docs).
+- For general snap issues, see the [Snap documentation](https://snapcraft.io/docs).

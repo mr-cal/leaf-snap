@@ -1,0 +1,10 @@
+summary: Test inline rendering from stdin
+
+execute: |
+  leaf --inline < input.md > output.txt
+
+  if ! grep -q "Test" output.txt; then
+    echo "FAIL: inline rendering from stdin did not work"
+    cat output.txt
+    exit 1
+  fi
