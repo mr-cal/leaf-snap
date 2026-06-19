@@ -6,6 +6,7 @@ summary: Terminal Markdown previewer — GUI-like experience.
 description: |
   leaf is a terminal-based Markdown previewer with syntax highlighting, LaTeX rendering,
   Mermaid diagrams, theme support, and interactive navigation.
+icon: snap/gui/icon.svg
 
 source-code:
   - https://github.com/mr-cal/leaf-snap
@@ -26,12 +27,19 @@ adopt-info: leaf
 grade: stable
 confinement: strict
 
+plugs:
+  dot-leaf:
+    interface: personal-files
+    read:
+      - $HOME/.config/leaf
+
 apps:
   leaf:
     command: bin/leaf
     plugs:
       - home
       - removable-media
+      - dot-leaf
 
 parts:
   leaf:
