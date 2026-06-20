@@ -1,0 +1,23 @@
+summary: Test creating and using a config
+
+execute: |
+  chown $USER:$USER input.md
+
+  leaf --config
+  CONFIG="$HOME/snap/leaf/current/.config/leaf/config.toml"
+
+  if [ ! -f "$CONFIG" ]; then
+      echo "config file not found" >&2
+      exit 1
+  fi
+  echo "width = 20" >> "$CONFIG"
+
+  leaf --inline input.md > output.txt
+
+  if ! diff -q output.txt expected-output.txt >/dev/null; then
+    echo "Expected:"
+    cat expected-output.txt
+    echo "Actual:"
+    cat output.txt
+    exit 1
+  fi
