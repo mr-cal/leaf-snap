@@ -32,10 +32,14 @@ plugs:
     interface: personal-files
     read:
       - $HOME/.config/leaf
+    write:
+      - $HOME/.config/leaf
 
 apps:
   leaf:
     command: bin/leaf
+    environment:
+      HOME: $SNAP_REAL_HOME
     plugs:
       - home
       - removable-media

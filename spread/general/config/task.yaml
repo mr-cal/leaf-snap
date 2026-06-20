@@ -3,8 +3,14 @@ summary: Test creating and using a config
 execute: |
   chown $USER:$USER input.md
 
+  # this doesn't exist on spread machines and the snap can't create it
+  mkdir ~/.config
+
+  # needed until auto-connect is granted
+  snap connect leaf:dot-leaf
+
   leaf --config
-  CONFIG="$HOME/snap/leaf/current/.config/leaf/config.toml"
+  CONFIG="$HOME/.config/leaf/config.toml"
 
   if [ ! -f "$CONFIG" ]; then
       echo "config file not found" >&2
