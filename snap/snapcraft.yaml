@@ -30,8 +30,6 @@ confinement: strict
 plugs:
   dot-leaf:
     interface: personal-files
-    read:
-      - $HOME/.config/leaf
     write:
       - $HOME/.config/leaf
 
